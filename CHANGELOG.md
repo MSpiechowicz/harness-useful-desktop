@@ -1,3 +1,15 @@
+# [0.71.0](https://github.com/MSpiechowicz/harness-useful-desktop/compare/v0.70.0...v0.71.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update cross-spawn to 7.1.0 and ignore the npm-bundled glob advisory ([88cc3cd](https://github.com/MSpiechowicz/harness-useful-desktop/commit/88cc3cd05a5c7a528ea43378a6641b270b515658))
+
+
+### Features
+
+* **memory:** allow 8000-character notes and show where a held append goes ([a45f2b5](https://github.com/MSpiechowicz/harness-useful-desktop/commit/a45f2b5fd78e22b7e86238aea171fcbd2666f473))
+
 # [0.70.0](https://github.com/MSpiechowicz/harness-useful-desktop/compare/v0.69.0...v0.70.0) (2026-11-23)
 
 
