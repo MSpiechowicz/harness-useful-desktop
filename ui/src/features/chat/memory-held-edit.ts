@@ -28,9 +28,23 @@ function targetOf(item: HeldItem, scope: 'repo' | 'global'): ScopeTarget {
 /**
  * Whether the user can edit a held save before saving it. A change to a saved note whose current text was not read (it was held while the
  * remote was unreachable) shows only what it appends: the editor would turn that fragment into the whole note and replace the shared one.
+ * An append to a note split into parts would become a whole-body replace, which puts text after the part footer or into a middle part.
  */
 export function canEditHeld(view: HeldView): boolean {
-  return view.type === 'script' || view.noteId === null || view.current !== null;
+  return heldEditBlock(view) === null;
+}
+
+/** Why a held save cannot be edited: the saved text was not read, or the text is appended to a note split into parts. Null when it can. */
+export function heldEditBlock(view: HeldView): 'unread' | 'chained' | null {
+  if (view.type === 'script') {
+    return null;
+  }
+
+  if (view.chained) {
+    return 'chained';
+  }
+
+  return view.noteId === null || view.current !== null ? null : 'unread';
 }
 
 /** The editor's form for a note an agent wants to save, as the agent sent it. */

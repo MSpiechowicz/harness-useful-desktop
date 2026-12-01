@@ -62,7 +62,7 @@ describe('the format of a file', () => {
     expect(within(dialog).getByText('Notes come from a CSV or JSON file with one note per row. Check the format, then choose the file.')).toBeInTheDocument();
     for (const [field, need, rule] of [
       ['title', 'Required', 'One line, up to 120 characters.'],
-      ['body', 'Required', 'Up to 4000 characters.'],
+      ['body', 'Required', 'Up to 8000 characters.'],
       ['kind', 'Optional', 'Empty means note.'],
       ['tags', 'Optional', /Up to 8, separated by commas or spaces/],
       ['scope', 'Optional', 'Empty uses the default chosen at review.'],
@@ -108,7 +108,7 @@ describe('the format of a file', () => {
 
     await waitFor(() => expect(calls(invoke, 'memory_notes_import_preview')).toHaveLength(1));
     expect(within(dialog).getByRole('button', { name: 'Choose file…' })).toBeEnabled();
-    expect(within(dialog).getByText('Up to 4000 characters.')).toBeInTheDocument();
+    expect(within(dialog).getByText('Up to 8000 characters.')).toBeInTheDocument();
   });
 
   it('saves an example file in the format that is chosen and says where it went', async () => {
@@ -349,7 +349,7 @@ describe('a file that cannot be used', () => {
 
     await fireEvent.click(within(dialog).getByRole('button', { name: 'Show the format' }));
 
-    expect(within(dialog).getByText('Up to 4000 characters.')).toBeInTheDocument();
+    expect(within(dialog).getByText('Up to 8000 characters.')).toBeInTheDocument();
     expect(within(dialog).queryByRole('alert')).toBeNull();
     expect(within(dialog).getByRole('button', { name: 'Choose file…' })).toBeEnabled();
   });

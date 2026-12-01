@@ -10,7 +10,7 @@ export type NoteDraft = {
  */
 title: string, 
 /**
- * 1 to 4000 characters.
+ * 1 to 8000 characters.
  */
 body: string, 
 /**

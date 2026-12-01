@@ -23,7 +23,7 @@
   import { heldPlaces } from './held-places';
   import MemoryHeldNote from './MemoryHeldNote.svelte';
   import MemoryHeldScript from './MemoryHeldScript.svelte';
-  import { canEditHeld, heldProjectOf, noteContentOf, noteFormOf, scriptFormOf } from './memory-held-edit';
+  import { canEditHeld, heldEditBlock, heldProjectOf, noteContentOf, noteFormOf, scriptFormOf } from './memory-held-edit';
 
   interface Props {
     item: HeldItem;
@@ -40,6 +40,7 @@
   const pinned = $derived({ path: heldProjectOf(item) });
   const busy = $derived(memoryHeld.busy.has(item.heldId));
   const editable = $derived(canEditHeld(view));
+  const editBlock = $derived(heldEditBlock(view));
   const failure = $derived(memoryHeld.failures[item.heldId] ?? null);
 
   // Where a new note or script goes, for the scope it is kept in. The card and its Edit dialog keep this one value. A change to a saved note
@@ -130,7 +131,7 @@
       {#snippet leading()}<X size={14} aria-hidden="true" />{/snippet}
       {t('memory.guards.waiting.skip')}
     </Button>
-    <Button disabled={busy || !editable} title={editable ? undefined : t('memory.guards.waiting.editUnread')} onclick={openEditor}>
+    <Button disabled={busy || !editable} title={editBlock === null ? undefined : t(editBlock === 'chained' ? 'memory.guards.waiting.editChained' : 'memory.guards.waiting.editUnread')} onclick={openEditor}>
       {#snippet leading()}<Pencil size={14} aria-hidden="true" />{/snippet}
       {t('memory.guards.waiting.edit')}
     </Button>

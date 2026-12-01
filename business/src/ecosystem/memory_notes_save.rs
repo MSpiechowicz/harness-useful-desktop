@@ -54,7 +54,7 @@ use crate::process::ProcessRunner;
 /// Harness Memory's `TITLE_MAX`, in characters.
 pub const TITLE_MAX: usize = 120;
 /// Its `BODY_MAX`, in characters.
-pub const BODY_MAX: usize = 4000;
+pub const BODY_MAX: usize = 8000;
 /// Its `TAGS_MAX`.
 pub const TAGS_MAX: usize = 8;
 /// Its `TAG_MAX`, in characters.

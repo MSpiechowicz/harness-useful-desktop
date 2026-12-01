@@ -40,6 +40,10 @@ export interface HeldNoteView {
   note: HeldNoteFields;
   /** The note as saved now, for an update. */
   current: HeldNoteFields | null;
+  /** The note the appended text goes to when that is not `noteId`: the last part of a note split into parts. */
+  appendTo: number | null;
+  /** The update appends to a note split into parts: the text has to be saved as the agent sent it, not edited into the whole note. */
+  chained: boolean;
 }
 
 export interface HeldScriptView {
@@ -84,6 +88,36 @@ function scopeOf(value: JsonValue | undefined, fallback: 'repo' | 'global'): 're
 /** An appended text as the server keeps it before joining: line breaks as `\n`, trimmed. */
 function appended(value: JsonValue | undefined): string {
   return typeof value === 'string' ? value.replace(/\r\n|[\r\v\f\u0085\u2028\u2029]/g, '\n').trim() : '';
+}
+
+/** The note an append goes to, when the server names one other than the note asked for: `current.appendTo.id`. */
+function appendTargetOf(current: Fields, asked: number | null): number | null {
+  const target = fieldsOf(current.appendTo ?? null).id;
+
+  return typeof target === 'number' && Number.isInteger(target) && target > 0 && target !== asked ? target : null;
+}
+
+const PART_TITLE = /\s\((\d{1,2})\/(\d{1,2})\)$/;
+const PART_FOOTER = /^Part (\d{1,2}) of (\d{1,2})( · previous #\d+)?( · next #\d+)?$/;
+const MAX_PARTS = 10;
+
+/** Whether a note is a part of a split note: its title ends ` (k/n)` and its last line is the footer `Part k of n · previous #id · next #id` for the same k and n. */
+function isPart(note: HeldNoteFields | null): boolean {
+  if (note === null) {
+    return false;
+  }
+
+  const title = PART_TITLE.exec(note.title.trim());
+  const footer = PART_FOOTER.exec(note.body.trimEnd().split('\n').pop()?.trim() ?? '');
+
+  if (title === null || footer === null) {
+    return false;
+  }
+
+  const [k, n] = [Number(title[1]), Number(title[2])];
+
+  // A split note has at least two parts, as Harness Memory makes them: `X (1/1)` is a plain note.
+  return k >= 1 && k <= n && n >= 2 && n <= MAX_PARTS && Number(footer[1]) === k && Number(footer[2]) === n;
 }
 
 function whole(value: JsonValue | undefined): number {
@@ -150,7 +184,10 @@ export function heldView(item: HeldItem): HeldView {
   // An update held while the note cannot be read has no saved version: what it appends still has to show.
   const note = item.tool === 'note_update' ? updatedOf(args, before ?? blank) : noteOf(args, blank);
 
-  return { type: 'note', heldId: item.heldId, noteId: id, note, current: before };
+  const appendTo = appendTargetOf(current, id);
+  const chained = item.tool === 'note_update' && (appendTo !== null || (appended(args.append) !== '' && isPart(before)));
+
+  return { type: 'note', heldId: item.heldId, noteId: id, note, current: before, appendTo, chained };
 }
 
 /** How many of each these are: "1 note", "2 scripts", or "1 note and 2 scripts". */

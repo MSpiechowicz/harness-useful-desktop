@@ -65,3 +65,23 @@ describe('words the server already normalised', () => {
     expect(view.type === 'script' && [view.script.language, view.script.scope]).toEqual(['python', 'repo']);
   });
 });
+
+describe('the note an append goes to', () => {
+  /** The sample update with `current` as the server sends it, with an `appendTo` added. */
+  function withTarget(appendTo: unknown, args: Record<string, unknown> = { append: 'More.' }): HeldItem {
+    const item = update(args);
+
+    return { ...item, current: { ...(item.current as Record<string, unknown>), appendTo } as HeldItem['current'] };
+  }
+
+  it('is the note appendTo names when it is not the one asked for', () => {
+    expect(note(withTarget({ id: 12, revision: 4 })).appendTo).toBe(12);
+  });
+
+  it('is none without appendTo, for the same note, or for a malformed value', () => {
+    expect(note(update({ append: 'More.' })).appendTo).toBeNull();
+    expect(note(withTarget({ id: 3, revision: 4 })).appendTo).toBeNull();
+    expect(note(withTarget('12')).appendTo).toBeNull();
+    expect(note(withTarget({ id: '12' })).appendTo).toBeNull();
+  });
+});

@@ -48,7 +48,7 @@ pub enum NotesImportProblemCode {
     /// The field is empty (a title or a body).
     Missing,
     /// The field is longer than Harness Memory keeps (a title over 120 characters, a body over
-    /// 4000, a tag over 32).
+    /// 8000, a tag over 32).
     TooLong,
     /// The title has more than one line.
     MultiLine,

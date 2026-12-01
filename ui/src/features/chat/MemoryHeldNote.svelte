@@ -53,6 +53,10 @@
   {/if}
 </MemoryFolded>
 
+{#if view.appendTo !== null}
+  <p class="-mt-2 text-xs text-fg-3">{t('memory.guards.waiting.note.appendTo', { id: view.appendTo })}</p>
+{/if}
+
 {#if diff && diff.rows.length > 0}
   <div class="flex flex-col gap-1.5">
     <p class="tabular flex items-center gap-2 text-xs text-fg-3">
