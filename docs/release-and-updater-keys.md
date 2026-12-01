@@ -129,3 +129,8 @@ GHSA-gcqx-w48m-w2h4 (deepmerge <=4.3.1, low: `mergeObject()` allows prototype po
 reachable only through `@sveltejs/vite-plugin-svelte` -> deepmerge, which runs in the UI build and is not shipped in
 the app. No fixed deepmerge release exists yet (4.3.1 is the latest). Remove its `--ignore` flag once deepmerge >
 4.3.1 ships. Plain `bun audit` still reports both.
+
+GHSA-qxr8-q827-836c (glob >=13.0.5 <=14.0.5, moderate: `ignore` patterns lack the `braceExpandMax` limit) is reachable
+only through the glob that npm bundles (`semantic-release` -> `@semantic-release/npm` -> npm -> glob). It runs only in
+the release CI job with repo-controlled patterns and is not shipped in the app. Even the latest npm (12.2.3) still
+bundles glob ^13.0.6, so no fix is available yet. Remove its `--ignore` flag once npm bundles glob > 14.0.5.
