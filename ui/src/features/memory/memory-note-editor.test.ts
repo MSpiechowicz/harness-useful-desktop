@@ -146,10 +146,10 @@ describe('adding a note', () => {
     await fireEvent.blur(title);
     expect(within(dialog).getByText('Give the note a title.')).toBeInTheDocument();
 
-    await fill(dialog, { title: 'x'.repeat(121), body: 'y'.repeat(4001), tags: 'ok, not ok!, a1, a2, a3, a4, a5, a6, a7,' });
+    await fill(dialog, { title: 'x'.repeat(121), body: 'y'.repeat(8001), tags: 'ok, not ok!, a1, a2, a3, a4, a5, a6, a7,' });
 
     expect(within(dialog).getByText('The title is longer than 120 characters.')).toBeInTheDocument();
-    expect(within(dialog).getByText('The content is longer than 4000 characters.')).toBeInTheDocument();
+    expect(within(dialog).getByText('The content is longer than 8000 characters.')).toBeInTheDocument();
     expect(within(dialog).getByText('Use at most 8 tags.')).toBeInTheDocument();
     expect(within(dialog).getByRole('button', { name: 'Add note' })).toBeDisabled();
 
@@ -162,6 +162,16 @@ describe('adding a note', () => {
 
     await fireEvent.submit(title.closest('form') as HTMLFormElement);
     expect(calls(invoke, 'memory_note_save')).toHaveLength(0);
+  });
+
+  it('takes a note body of exactly 8000 characters', async () => {
+    fakeMemory();
+    const dialog = await openEditor();
+
+    await fill(dialog, { title: 'Long one', body: 'y'.repeat(8000) });
+
+    expect(within(dialog).queryByText(/longer than 8000 characters/)).not.toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Add note' })).toBeEnabled();
   });
 
   it('offers to open or to replace a repository note that has the title, and writes nothing until one is chosen', async () => {

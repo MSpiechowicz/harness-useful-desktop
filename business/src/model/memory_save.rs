@@ -30,7 +30,7 @@ pub enum MemorySavePlace {
 pub struct NoteDraft {
     /// One line, 1 to 120 characters.
     pub title: String,
-    /// 1 to 4000 characters.
+    /// 1 to 8000 characters.
     pub body: String,
     /// What it records.
     pub kind: NoteKind,

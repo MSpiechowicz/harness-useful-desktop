@@ -9,7 +9,7 @@ import type { Problem } from './editor-fields.svelte';
 import { targetOfItem, targetProblems } from './scope-target';
 
 /** The limits Harness Memory puts on a note. */
-export const LIMITS = { title: 120, body: 4000, tags: 8, tag: 32, entities: 10, entity: 80 } as const;
+export const LIMITS = { title: 120, body: 8000, tags: 8, tag: 32, entities: 10, entity: 80 } as const;
 
 const TAG = /^[a-z0-9_-]+$/;
 
