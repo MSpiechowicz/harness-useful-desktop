@@ -22,7 +22,7 @@
     "guard": "bun scripts/check-file-size.ts && bun scripts/check-case-collisions.ts && bun scripts/check-forbidden.ts && bun scripts/check-ipc-contract.ts",
     "dup": "jscpd --config .jscpd.json",
     "desktop-entry": "bun scripts/linux-desktop-entry.ts",
-    "audit": "bun audit --ignore=GHSA-gcqx-w48m-w2h4 --ignore=GHSA-3g3m-2fjr-6pw4 --ignore=GHSA-g3hv-75wg-m249 --ignore=GHSA-qxr8-q827-836c"
+    "audit": "bun scripts/audit.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -56,6 +56,7 @@
     "vitest": "^5.0.5"
   },
   "overrides": {
-    "ip-address": "^10.7.4"
+    "ip-address": "^10.7.4",
+    "ws": "^8.23.1"
   }
 }

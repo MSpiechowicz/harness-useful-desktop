@@ -118,10 +118,8 @@ jobs:
         with:
           bun-version: ${{ env.BUN_VERSION }}
       - run: bun install --frozen-lockfile
-      # Four advisories are ignored (see package.json "audit"): GHSA-gcqx-w48m-w2h4, deepmerge <=4.3.1 prototype
-      # poisoning (vite-plugin-svelte -> deepmerge), and GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c (glob) with
-      # GHSA-g3hv-75wg-m249 (minimatch), all under semantic-release's bundled npm. All are dev-only build tooling, not shipped, and
-      # have no fixed release in range yet. Remove each ignore once a fixed release ships.
+      # Advisories with no fix in reach are ignored in scripts/audit.ts, each with its reason (dev-only
+      # tooling, not shipped). Remove each ignore once a fixed release is reachable.
       - run: bun run audit
       - run: bun run guard
       - run: bun run dup

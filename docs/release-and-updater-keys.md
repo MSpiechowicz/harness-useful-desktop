@@ -119,18 +119,15 @@ Files downloaded by the in-app updater are not quarantined, so later updates do 
 
 ## Known advisories
 
-`bun run audit` (used by CI) ignores two advisories. GHSA-vfj7-8cjw-p6xm (braces <=3.0.3, stack-exhaustion DoS via
-deeply nested patterns). It is reachable only through dev dependencies (`semantic-release` and
-`@semantic-release/git` -> micromatch -> braces), runs only in the release CI job with repo-controlled patterns, and
-is not shipped in the app. No fixed braces release exists yet (3.0.3 is the latest). Remove the `--ignore` flag from
-the `audit` script in `package.json` once braces > 3.0.3 ships.
+`bun run audit` (used by CI) runs `scripts/audit.ts`, which ignores the advisories that have no fix in reach. The
+list and the reason for each group live in that script. All of them are dev-only tooling and none is shipped in the
+app:
 
-GHSA-gcqx-w48m-w2h4 (deepmerge <=4.3.1, low: `mergeObject()` allows prototype poisoning of the returned object) is
-reachable only through `@sveltejs/vite-plugin-svelte` -> deepmerge, which runs in the UI build and is not shipped in
-the app. No fixed deepmerge release exists yet (4.3.1 is the latest). Remove its `--ignore` flag once deepmerge >
-4.3.1 ships. Plain `bun audit` still reports both.
+- deepmerge <=4.3.1 (GHSA-gcqx-w48m-w2h4, low), through `@sveltejs/vite-plugin-svelte`. It runs in the UI build only.
+- glob, minimatch and tar that npm bundles (`semantic-release` -> `@semantic-release/npm` -> npm). They run only in
+  the release CI job, on archives and patterns from this repository. Even the latest npm (12.2.3) bundles tar
+  ^7.5.22, and the tar advisories are fixed only in tar 8.
 
-GHSA-qxr8-q827-836c (glob >=13.0.5 <=14.0.5, moderate: `ignore` patterns lack the `braceExpandMax` limit) is reachable
-only through the glob that npm bundles (`semantic-release` -> `@semantic-release/npm` -> npm -> glob). It runs only in
-the release CI job with repo-controlled patterns and is not shipped in the app. Even the latest npm (12.2.3) still
-bundles glob ^13.0.6, so no fix is available yet. Remove its `--ignore` flag once npm bundles glob > 14.0.5.
+Plain `bun audit` still reports them all. Remove an ignore from `scripts/audit.ts` once a fixed release is reachable.
+Where a fixed release is in range, a `package.json` override is used instead (`ws` ^8.23.1 under happy-dom,
+`ip-address`).
