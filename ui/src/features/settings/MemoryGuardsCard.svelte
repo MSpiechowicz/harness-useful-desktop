@@ -70,6 +70,15 @@
     {/if}
   {/snippet}
 
+  <SettingRow title={t('memory.guards.settings.every')} description={everyDescription} descriptions={[t(text.every), t(text.everyOn)]}>
+    {#snippet control()}
+      <Switch
+        label={`${t(text.title)}: ${t('memory.guards.settings.every')}`}
+        bind:checked={() => guard.everyProject, setEvery}
+      />
+    {/snippet}
+  </SettingRow>
+
   <SettingRow title={t('memory.guards.settings.pause')} description={t(text.pause)}>
     {#snippet control()}
       <Switch label={`${t(text.title)}: ${t('memory.guards.settings.pause')}`} bind:checked={() => guard.paused, (paused) => void memoryChat.setGlobalPause(kind, paused)} />
@@ -79,15 +88,6 @@
   <SettingRow title={t('memory.guards.ask')} description={t(text.ask)}>
     {#snippet control()}
       <Switch label={`${t(text.title)}: ${t('memory.guards.ask')}`} bind:checked={() => prefs.value?.[askPref] ?? false, (on) => void prefs.update({ [askPref]: on })} />
-    {/snippet}
-  </SettingRow>
-
-  <SettingRow title={t('memory.guards.settings.every')} description={everyDescription} descriptions={[t(text.every), t(text.everyOn)]}>
-    {#snippet control()}
-      <Switch
-        label={`${t(text.title)}: ${t('memory.guards.settings.every')}`}
-        bind:checked={() => guard.everyProject, setEvery}
-      />
     {/snippet}
   </SettingRow>
 

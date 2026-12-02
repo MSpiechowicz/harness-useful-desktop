@@ -268,7 +268,7 @@ describe('the Memory popover', () => {
     await waitFor(() => expect(memoryChat.guards.scripts.onRepos).toEqual([]));
     expect(memoryChat.guards.notes.onRepos).toEqual([ROOT]);
     expect(memoryChat.get(session.key)?.guards.scripts.on).toBe(true);
-    expect(line(panel, 'Agents save no scripts in demo until you turn this on')).toBeInTheDocument();
+    expect(line(panel, 'Agents save no scripts in demo until you turn this on. Settings can turn it on for every project.')).toBeInTheDocument();
     expect(within(panel).getByText('Off while demo is off')).toBeInTheDocument();
     expect(within(panel).getByRole('switch', { name: 'Scripts: This chat' })).toBeDisabled();
 
