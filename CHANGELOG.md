@@ -1,3 +1,15 @@
+# [0.72.0](https://github.com/MSpiechowicz/harness-useful-desktop/compare/v0.71.0...v0.72.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update ws to 8.23.1 and ignore the npm-bundled tar and minimatch advisories ([56bbdf4](https://github.com/MSpiechowicz/harness-useful-desktop/commit/56bbdf44f023da64c08ec5277e4ba2ca18177d05))
+
+
+### Features
+
+* **memory:** put "Save in every project" first and point to it from the chat ([6a96ad7](https://github.com/MSpiechowicz/harness-useful-desktop/commit/6a96ad7a4eb56c77a77c79dcf5efb7e78eae6257))
+
 # [0.71.0](https://github.com/MSpiechowicz/harness-useful-desktop/compare/v0.70.0...v0.71.0) (2026-12-01)
 
 
